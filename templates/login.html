@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Вход · PyMarket{% endblock %}
+{% block content %}
+<section class="auth-box">
+  <h1>Вход в аккаунт</h1>
+  <p class="muted">Без входа нельзя добавить товар в корзину.</p>
+
+  <form method="post" class="auth-form" novalidate>
+    <input type="hidden" name="next" value="{{ next_url }}">
+
+    <label>
+      Имя пользователя или email
+      <input type="text" name="login" value="{{ form.login }}" autocomplete="username" required>
+    </label>
+
+    <label>
+      Пароль
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+
+    {% if error %}<p class="err">{{ error }}</p>{% endif %}
+
+    <button type="submit">Войти</button>
+  </form>
+
+  <p class="auth-switch">Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a></p>
+</section>
+{% endblock %}

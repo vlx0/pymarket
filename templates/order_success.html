@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Заказ принят · PyMarket{% endblock %}
+{% block content %}
+<section class="success">
+  <h1>Заказ принят</h1>
+  <p>Номер заказа: <strong>{{ order.id }}</strong></p>
+  <p>Сумма: <strong>{{ total_fmt }}</strong></p>
+  <p>Мы сохранили заказ в файл <code>orders.json</code> (для демо).</p>
+  <a class="button" href="{{ url_for('index') }}">Вернуться в каталог</a>
+</section>
+{% endblock %}

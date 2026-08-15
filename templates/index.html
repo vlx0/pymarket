@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Каталог · PyMarket{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Каталог товаров</h1>
+  <p>Выберите товар, добавьте в корзину и оформите заказ.</p>
+</section>
+
+<div class="filters">
+  <a class="chip {% if not active_category %}is-active{% endif %}" href="{{ url_for('index') }}">Все</a>
+  {% for category in categories %}
+    <a class="chip {% if active_category == category %}is-active{% endif %}"
+       href="{{ url_for('index', category=category) }}">{{ category }}</a>
+  {% endfor %}
+</div>
+
+<div class="grid">
+  {% for product in products %}
+    <article class="card">
+      <a class="card-media" href="{{ url_for('product_page', product_id=product.id) }}">
+        <span class="emoji" aria-hidden="true">{{ product.emoji }}</span>
+      </a>
+      <div class="card-body">
+        <p class="muted">{{ product.category }}</p>
+        <h2><a href="{{ url_for('product_page', product_id=product.id) }}">{{ product.name }}</a></h2>
+        <p>{{ product.short }}</p>
+        <div class="row">
+          <strong>{{ format_price(product.price) }}</strong>
+          {% if is_verified %}
+            <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+              <button type="submit">В корзину</button>
+            </form>
+          {% else %}
+            <a class="button compact" href="{{ url_for('login', next=url_for('product_page', product_id=product.id)) }}">Войти, чтобы купить</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+  {% else %}
+    <p>В этой категории пока нет товаров.</p>
+  {% endfor %}
+</div>
+{% endblock %}

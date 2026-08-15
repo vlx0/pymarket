@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Корзина · PyMarket{% endblock %}
+{% block content %}
+<h1>Корзина</h1>
+
+{% if not items %}
+  <p class="empty">Корзина пуста. <a href="{{ url_for('index') }}">Перейти в каталог</a></p>
+{% else %}
+  <form method="post" action="{{ url_for('update_cart') }}">
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Товар</th>
+          <th>Цена</th>
+          <th>Кол-во</th>
+          <th>Сумма</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>
+              <a href="{{ url_for('product_page', product_id=item.product.id) }}">
+                {{ item.product.emoji }} {{ item.product.name }}
+              </a>
+            </td>
+            <td>{{ item.price_fmt }}</td>
+            <td>
+              <input type="number" name="qty_{{ item.product.id }}" value="{{ item.quantity }}" min="0" max="99">
+            </td>
+            <td>{{ item.line_total_fmt }}</td>
+            <td>
+              <button formaction="{{ url_for('remove_from_cart', product_id=item.product.id) }}"
+                      formmethod="post"
+                      type="submit"
+                      class="linkish">Удалить</button>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="cart-actions">
+      <button type="submit" class="secondary">Обновить корзину</button>
+      <p class="total">Итого: <strong>{{ total_fmt }}</strong></p>
+      <a class="button" href="{{ url_for('checkout') }}">Оформить заказ</a>
+    </div>
+  </form>
+{% endif %}
+{% endblock %}

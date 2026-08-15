@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Подтверждение email · PyMarket{% endblock %}
+{% block content %}
+<section class="auth-box">
+  <h1>Подтвердите email</h1>
+  <p>Код отправлен на <strong>{{ user.email }}</strong>.</p>
+
+  {% if smtp_ready %}
+    <p class="muted">Откройте свою почту (Gmail и т.п.), при необходимости папку «Спам», и введите 4 цифры оттуда.</p>
+  {% else %}
+    <p class="muted">
+      SMTP ещё не настроен: код <strong>не показывается на сайте</strong>
+      (чтобы нельзя было подтвердить чужой email).
+      Посмотрите окно, где запущен сервер (<code>python app.py</code>).
+    </p>
+  {% endif %}
+
+  <form method="post" class="auth-form code-form" novalidate>
+    <input type="hidden" name="action" value="verify">
+    <label>
+      Код из письма
+      <input type="text" name="code" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="1234" autofocus required>
+    </label>
+    {% if error %}<p class="err">{{ error }}</p>{% endif %}
+    <button type="submit">Подтвердить</button>
+  </form>
+
+  <form method="post" class="resend-form">
+    <input type="hidden" name="action" value="resend">
+    <button type="submit" class="secondary">Отправить код ещё раз</button>
+  </form>
+</section>
+{% endblock %}

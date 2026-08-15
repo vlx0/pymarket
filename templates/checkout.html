@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Оформление заказа · PyMarket{% endblock %}
+{% block content %}
+<h1>Оформление заказа</h1>
+
+<div class="checkout">
+  <aside class="summary">
+    <h2>Ваш заказ</h2>
+    <ul>
+      {% for item in items %}
+        <li>
+          <span>{{ item.product.name }} × {{ item.quantity }}</span>
+          <span>{{ item.line_total_fmt }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="total">Итого: <strong>{{ total_fmt }}</strong></p>
+  </aside>
+
+  <form method="post" class="order-form" novalidate>
+    <label>
+      Имя *
+      <input type="text" name="name" value="{{ form.name }}" required>
+      {% if errors.name %}<span class="err">{{ errors.name }}</span>{% endif %}
+    </label>
+
+    <label>
+      Email
+      <input type="email" name="email" value="{{ form.email }}">
+      {% if errors.email %}<span class="err">{{ errors.email }}</span>{% endif %}
+    </label>
+
+    <label>
+      Адрес доставки *
+      <textarea name="address" rows="3" required>{{ form.address }}</textarea>
+      {% if errors.address %}<span class="err">{{ errors.address }}</span>{% endif %}
+    </label>
+
+    <label>
+      Комментарий
+      <textarea name="comment" rows="2">{{ form.comment }}</textarea>
+    </label>
+
+    <button type="submit">Подтвердить заказ</button>
+  </form>
+</div>
+{% endblock %}
